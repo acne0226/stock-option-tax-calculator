@@ -1,0 +1,504 @@
+/* 한국 스톡옵션 세금 계산기 - 추가 스타일 */
+
+/* Google Fonts - Noto Sans KR */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+/* 기본 설정 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 스크롤바 스타일 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+/* 탭 스타일 */
+.tab-active {
+  border-bottom: 3px solid #3b82f6;
+  color: #1d4ed8;
+  font-weight: 600;
+  background-color: #eff6ff;
+}
+
+.tab-inactive {
+  border-bottom: 3px solid transparent;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.tab-inactive:hover {
+  border-bottom-color: #d1d5db;
+  color: #374151;
+  background-color: #f9fafb;
+}
+
+/* 벤처기업 강조 섹션 */
+.venture-highlight {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border-left: 4px solid #10b981;
+}
+
+/* 결과 카드 애니메이션 */
+#results-section {
+  animation: slideInUp 0.4s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 행사 내역 카드 호버 효과 */
+.exercise-entry {
+  transition: box-shadow 0.2s ease;
+}
+.exercise-entry:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 요약 통계 카드 */
+.stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* 체크박스 커스텀 스타일 */
+input[type="checkbox"] {
+  accent-color: #3b82f6;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* 셀렉트 커스텀 스타일 */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  padding-right: 36px !important;
+}
+
+/* 입력 필드 포커스 */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* 법적 면책조항 */
+.disclaimer {
+  background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+  border-left: 4px solid #f59e0b;
+}
+
+/* 반응형 테이블 */
+@media (max-width: 640px) {
+  .overflow-x-auto {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 340px;
+  }
+
+  .tab-active, .tab-inactive {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.5rem;
+  }
+}
+
+/* 숫자 입력 필드 우정렬 */
+input[type="text"][inputmode="numeric"] {
+  text-align: right;
+}
+
+/* 결과 강조 텍스트 */
+.result-highlight {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border-radius: 8px;
+}
+
+/* 버튼 스타일 개선 */
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+/* 프린트 스타일 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12px;
+  }
+
+  #results-section {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   모바일 반응형 (Mobile Responsive) — AC 10
+   최신 Chrome/Safari/Firefox 기준 (최소 너비 320px)
+   ============================================================ */
+
+/* 섹션 타이틀 모바일 줄바꿈 지원 */
+.section-title {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+/* 기본 모바일 개선 (≤ 640px) */
+@media (max-width: 640px) {
+  /* ── 전체 레이아웃 ── */
+  /* 수평 스크롤 방지 */
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* ── 헤더 ── */
+  h1.text-2xl, h1 {
+    font-size: 1.3rem !important;
+  }
+
+  /* ── 섹션 카드 ── */
+  .section-card {
+    padding: 0.875rem !important;
+    border-radius: 10px;
+  }
+
+  /* ── 섹션 타이틀 ── */
+  .section-title {
+    font-size: 0.95rem;
+    row-gap: 6px;
+  }
+  .section-title .badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+  }
+  .output-section-scope {
+    font-size: 0.72rem;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  /* ── 버튼 터치 타깃 ── */
+  .btn-primary {
+    min-height: 48px;
+    font-size: 0.95rem !important;
+    border-radius: 10px;
+  }
+  .btn-secondary {
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+  }
+  .btn-danger {
+    min-height: 36px;
+    min-width: 44px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  /* ── 행사 내역 카드 ── */
+  .exercise-entry {
+    padding: 0.75rem !important;
+  }
+  .exercise-entry-header {
+    margin-bottom: 0.65rem;
+    gap: 8px;
+  }
+  .exercise-entry-title {
+    font-size: 0.85rem;
+  }
+
+  /* ── 입력 필드 ── */
+  input[type=number],
+  input[type=text],
+  select {
+    font-size: 1rem; /* iOS 16px 미만 auto-zoom 방지 */
+    padding: 0.6rem 0.75rem;
+    min-height: 44px; /* 터치 타깃 */
+  }
+
+  /* inline max-width 있는 입력 필드도 모바일에서 전체 너비 사용 */
+  input[style*="max-width:260px"],
+  input[style*="max-width: 260px"] {
+    max-width: 100% !important;
+  }
+  input[style*="max-width:320px"],
+  input[style*="max-width: 320px"] {
+    max-width: 100% !important;
+  }
+
+  /* ── 체크박스 레이블 ── */
+  .checkbox-label {
+    font-size: 0.82rem;
+  }
+  .venture-toggle-label {
+    gap: 10px;
+  }
+  .venture-title {
+    font-size: 0.9rem;
+  }
+  .venture-description {
+    font-size: 0.78rem;
+  }
+  .venture-limit-chip {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+  }
+
+  /* ── 벤처 상세 그리드 ── */
+  .venture-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* ── 결과 행 ── */
+  .result-row {
+    padding: 0.45rem 0;
+  }
+  .result-label {
+    font-size: 0.8rem;
+    flex: 1 1 50%;
+  }
+  .result-value {
+    font-size: 0.88rem !important;
+    flex-shrink: 0;
+  }
+
+  /* ── 주식 양도 섹션 ── */
+  .disposal-info-box,
+  .disposal-section-info {
+    font-size: 0.78rem;
+    padding: 0.65rem 0.85rem;
+  }
+
+  /* ── 취득가액 옵션 ── */
+  .acquisition-basis-option {
+    padding: 0.55rem 0.75rem;
+  }
+
+  /* ── 보유기간 입력 ── */
+  #holdingPeriodDisplay {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  /* ── 분할납부 통계 카드 ── */
+  .installment-stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .installment-stat-card .stat-label {
+    font-size: 0.68rem;
+  }
+  .installment-stat-card .stat-value {
+    font-size: 0.88rem;
+  }
+
+  /* ── 면책 박스 ── */
+  .disclaimer-box,
+  .disclaimer-box-top {
+    font-size: 0.78rem;
+    padding: 0.75rem 0.875rem;
+  }
+  .disclaimer-box ul {
+    padding-left: 1rem;
+  }
+
+  /* ── 벤처 결과 섹션 ── */
+  .venture-exempt-amount {
+    font-size: 1.15rem;
+  }
+  .venture-savings-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  /* ── 누진세율 구간 테이블 ── */
+  .ei-bracket-table-wrap,
+  .installment-table-wrapper {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  /* ── 최종 세액 요약 ── */
+  .ei-final-value.total {
+    font-size: 1rem;
+  }
+}
+
+/* 매우 작은 화면 (≤ 375px, iPhone SE 등) */
+@media (max-width: 375px) {
+  .section-card {
+    padding: 0.75rem !important;
+  }
+
+  .venture-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .installment-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 0.88rem;
+  }
+
+  /* 행사 내역 그리드 강제 단일 컬럼 */
+  .exercise-entry .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 터치 디바이스: 호버 효과 비활성화 */
+@media (hover: none) and (pointer: coarse) {
+  .exercise-entry:hover {
+    box-shadow: none;
+  }
+  .stat-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .btn-primary:hover {
+    background: #1a56db;
+  }
+  .btn-secondary:hover {
+    background: #f3f4f6;
+  }
+  .btn-danger:hover {
+    background: #fee2e2;
+  }
+  .acquisition-basis-option {
+    cursor: default;
+  }
+}
+
+/* 로딩 인디케이터 */
+.calculating {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* 세금 구간 표 강조 */
+.bracket-row-active {
+  background-color: #eff6ff;
+  font-weight: 600;
+}
+
+/* 그라데이션 헤더 */
+.header-gradient {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%);
+}
+
+/* 총 세금 강조 */
+.total-tax-highlight {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 1px solid #fca5a5;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+/* 절세 금액 강조 */
+.tax-saved-highlight {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+/* ── 벤처 비과세 상세 분석 (Section 2 Detailed Breakdown) ── */
+
+/* 세액 비교 테이블 모바일 대응 */
+@media (max-width: 640px) {
+  /* 비과세 비교 테이블: 좁은 화면에서 컬럼 간격 축소 */
+  #detail-venture table th,
+  #detail-venture table td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  /* 절세 효과 카드: 모바일에서 세로 정렬 */
+  #detail-venture .flex.items-center.justify-between.flex-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* 잔여 한도 그리드: 모바일 단일 컬럼 */
+  #detail-venture .grid.grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 적격 요건 체크리스트 항목 */
+.venture-criteria-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+  margin-bottom: 6px;
+}
+.venture-criteria-item.confirmed {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.venture-criteria-item.warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+/* 비과세 절세액 강조 카드 */
+.venture-savings-highlight {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 1.5px solid #34d399;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 10px;
+}
+
+/* 계산 흐름 화살표 연결선 */
+.calc-flow-arrow {
+  display: flex;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 1rem;
+  margin: 1px 0;
+  line-height: 1;
+}
